@@ -1,0 +1,16 @@
+{
+    "projectName": "RIVar",
+    "languages": [
+        {
+            "id": "rivar",
+            "grammar": "src/rivar.langium",
+            "fileExtensions": [
+                ".rivar"
+            ],
+            "textMate": {
+                "out": "syntaxes/rivar.tmLanguage.json"
+            }
+        }
+    ],
+    "out": "src/generated"
+}

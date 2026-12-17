@@ -1,0 +1,6 @@
+node_modules/
+out/
+dist/
+*.tsbuildinfo
+packages/language/src/generated/
+packages/language/syntaxes/

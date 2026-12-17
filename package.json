@@ -1,0 +1,31 @@
+{
+    "name": "rivar-lang",
+    "description": "Language workbench for reactive domain models with constructive assignment",
+    "version": "0.1.0",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "dev:web": "vite --host 127.0.0.1",
+        "build:web": "vite build",
+        "langium:generate": "npm run --workspace packages/language langium:generate"
+    },
+    "devDependencies": {
+        "@types/node": "~20.19.43",
+        "shx": "~0.4.0",
+        "typescript": "~5.9.3",
+        "vite": "^8.3.8"
+    },
+    "workspaces": [
+        "packages/language"
+    ],
+    "allowScripts": {
+        "esbuild@0.28.2": true,
+        "fsevents@2.3.3": true
+    },
+    "dependencies": {
+        "@codemirror/autocomplete": "^6.20.4",
+        "@codemirror/language": "^6.13.1",
+        "@codemirror/view": "^6.43.15",
+        "codemirror": "^6.0.2"
+    }
+}

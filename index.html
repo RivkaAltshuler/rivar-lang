@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <link rel="stylesheet" href="/web/style.css" />
+    <title>RIVar Lang — Playground</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="RIVar Lang">
+          <span class="brand-mark">:=</span>
+          <span>RIVar<span class="brand-subtitle">Constructive Assignment</span></span>
+        </a>
+        <div class="topbar-right">
+          <label class="example-label" for="example-select">Example:</label>
+          <select id="example-select" class="example-select"></select>
+        </div>
+      </header>
+
+      <main>
+        <section class="workspace" aria-label="RIVar DSL editor">
+          <div class="workspace-grid">
+
+            <section class="editor-panel" aria-label="Code editor">
+              <div id="editor" class="editor-host"></div>
+              <div id="parse-error" class="parse-error" hidden></div>
+              <div class="editor-footer">
+                <span><span class="status-dot"></span> Live propagation</span>
+                <span id="line-count"></span>
+              </div>
+            </section>
+
+            <section class="form-panel" aria-label="Reactive form">
+              <div class="panel-heading">Reactive Form</div>
+              <div id="form-output" class="form-output">
+                <div class="empty-state">
+                  <div class="empty-icon">:=</div>
+                  <strong>Write a class to see the form</strong>
+                  <span>Variables and their reactive values appear here</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/web/main.ts"></script>
+  </body>
+</html>
