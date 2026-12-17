@@ -31,7 +31,7 @@ jobs:
         run: npm install
 
       - name: Run langium generate
-        run: npm run langium:generate
+        run: mkdir -p packages/language/syntaxes && npm run langium:generate
 
       - name: Build
         run: npm run build:web
