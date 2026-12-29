@@ -9,6 +9,7 @@ import {
 } from 'langium/lsp';
 import { RIVarGeneratedModule, RIVarGeneratedSharedModule } from './generated/module.js';
 import { RIVarValidator, registerValidationChecks } from './rivar-validator.js';
+import { RIVarCompletionProvider } from './rivar-completion.js';
 
 export type RIVarAddedServices = {
     validation: {
@@ -19,6 +20,9 @@ export type RIVarAddedServices = {
 export type RIVarServices = LangiumServices & RIVarAddedServices;
 
 export const RIVarModule: Module<RIVarServices, PartialLangiumServices & RIVarAddedServices> = {
+    lsp: {
+        CompletionProvider: (services) => new RIVarCompletionProvider(services)
+    },
     validation: {
         RIVarValidator: () => new RIVarValidator()
     }

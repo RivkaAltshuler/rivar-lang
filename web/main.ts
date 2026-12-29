@@ -1,4 +1,5 @@
-import { EmptyFileSystem } from 'langium';
+import { EmptyFileSystem, URI } from 'langium';
+import { autocompletion, type CompletionContext } from '@codemirror/autocomplete';
 import { StreamLanguage } from '@codemirror/language';
 import { EditorView, ViewPlugin, type ViewUpdate, type DecorationSet, Decoration } from '@codemirror/view';
 import { basicSetup } from 'codemirror';
@@ -11,7 +12,7 @@ import { RIVar, Signal, createObservable, combineLatest } from '../packages/lang
 
 // ---- Langium services ----
 
-const { RIVar: RIVarServices } = createRIVarServices(EmptyFileSystem);
+const { shared, RIVar: RIVarServices } = createRIVarServices(EmptyFileSystem);
 
 // ---- Examples ----
 
@@ -403,6 +404,30 @@ const language = StreamLanguage.define({
     }
 });
 
+// ---- Completions (Langium CompletionProvider -> CodeMirror) ----
+
+async function rivarCompletions(context: CompletionContext) {
+    const line = context.state.doc.lineAt(context.pos);
+    const uri = URI.parse('file:///browser-editor.rivar');
+    const document = shared.workspace.LangiumDocumentFactory.fromString(context.state.doc.toString(), uri);
+    await shared.workspace.DocumentBuilder.build([document], { validation: false });
+    const completionList = await RIVarServices.lsp.CompletionProvider!.getCompletion(document, {
+        textDocument: { uri: uri.toString() },
+        position: { line: line.number - 1, character: context.pos - line.from }
+    });
+    if (!completionList?.items.length) return null;
+    const items = completionList.items.map(item => {
+        const edit = item.textEdit;
+        const range = edit && ('replace' in edit ? edit.replace : edit.range);
+        const from = range
+            ? context.state.doc.line(range.start.line + 1).from + range.start.character
+            : context.matchBefore(/\w+/)?.from ?? context.pos;
+        const insertText = edit?.newText ?? item.insertText ?? item.label;
+        return { from, completion: { label: item.label, type: item.kind === 14 ? 'keyword' : 'text', apply: insertText || undefined } };
+    });
+    return { from: Math.min(...items.map(i => i.from)), options: items.map(i => i.completion), filter: false };
+}
+
 // ---- Editor ----
 
 const editorParent = document.querySelector<HTMLElement>('#editor')!;
@@ -430,6 +455,7 @@ const editor = new EditorView({
         basicSetup,
         language,
         propagationPlugin,
+        autocompletion({ override: [rivarCompletions], activateOnTyping: true }),
         EditorView.contentAttributes.of({ spellcheck: 'false' }),
         EditorView.updateListener.of(update => {
             if (update.docChanged) lineCount.textContent = `${update.state.doc.lines} lines`;
